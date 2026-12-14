@@ -1,15 +1,15 @@
 import * as React from 'react';
 import {
   Animated,
+  Easing,
   SafeAreaView,
   StyleSheet,
-  Easing,
-  View,
   TouchableOpacity,
+  View,
 } from 'react-native';
 
-import {Typography} from '../Typography';
 import {useColors, useSpaceSizes} from '../Themes';
+import {Typography} from '../Typography';
 
 const styles = StyleSheet.create({
   container: {
@@ -67,7 +67,7 @@ export const Snackbar: React.FC<React.PropsWithChildren<Props>> = ({
   }, [animated]);
 
   React.useEffect(() => {
-    let timerId: number;
+    let timerId: ReturnType<typeof setTimeout>;
     if (visible) {
       appear();
       timerId = setTimeout(() => {
@@ -81,7 +81,7 @@ export const Snackbar: React.FC<React.PropsWithChildren<Props>> = ({
         clearTimeout(timerId);
       }
     };
-  }, [visible, animated, appear, hide, duration, onDismiss]);
+  }, [visible, appear, hide, duration, onDismiss]);
   return (
     <SafeAreaView pointerEvents="box-none" style={styles.container}>
       <Animated.View
@@ -99,14 +99,16 @@ export const Snackbar: React.FC<React.PropsWithChildren<Props>> = ({
               },
             ],
           },
-        ]}>
+        ]}
+      >
         <View style={styles.body}>{children}</View>
         {onAction ? (
           <TouchableOpacity
             onPress={() => {
               onAction();
               onDismiss();
-            }}>
+            }}
+          >
             <Typography color={white}>{actionLabel}</Typography>
           </TouchableOpacity>
         ) : null}

@@ -1,13 +1,12 @@
-import React from 'react';
-import {BaseLabel} from './BaseLabel';
-import {
-  LightThemeDecorator,
-  DarkThemeDecorator,
-} from '../../.storybook/StoryDecorator';
-import {Typography} from '../Typography';
-import {action} from '@storybook/addon-actions';
 import {View} from 'react-native';
+import {action} from 'storybook/actions';
+import {
+  DarkThemeDecorator,
+  LightThemeDecorator,
+} from '../../.storybook/StoryDecorator';
 import {useColors} from '../Themes';
+import {Typography} from '../Typography';
+import {BaseLabel} from './BaseLabel';
 
 const Story = () => {
   const {primaryColor, white} = useColors();
@@ -21,12 +20,14 @@ const Story = () => {
       </BaseLabel>
       <BaseLabel
         style={{margin: 8}}
-        leadingComponent={<Typography>{'\u2714'}</Typography>}>
+        leadingComponent={<Typography>{'\u2714'}</Typography>}
+      >
         <Typography>With Leading Component</Typography>
       </BaseLabel>
       <BaseLabel
         style={{margin: 8}}
-        tailingComponent={<Typography>{'\u2714'}</Typography>}>
+        tailingComponent={<Typography>{'\u2714'}</Typography>}
+      >
         <Typography>With Tailing Component</Typography>
       </BaseLabel>
       <BaseLabel style={{margin: 8}} onAction={action('onAction')}>

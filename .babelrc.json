@@ -1,5 +1,0 @@
-{
-  "sourceType": "unambiguous",
-  "presets": ["babel-preset-expo"],
-  "plugins": []
-}

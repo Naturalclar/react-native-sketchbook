@@ -1,6 +1,6 @@
-import * as React from 'react';
-import {Image, View} from 'react-native';
+import type * as React from 'react';
 import type {ImageSourcePropType} from 'react-native';
+import {Image, View} from 'react-native';
 
 type AvatarProps = {
   size?: number;
@@ -33,7 +33,8 @@ export const Avatar: React.FC<AvatarProps> = ({size = 36, source}) => {
           height: size,
           borderRadius: size / 2,
         },
-      ]}>
+      ]}
+    >
       <Image
         source={source}
         style={{width: size, height: size, borderRadius: size / 2}}

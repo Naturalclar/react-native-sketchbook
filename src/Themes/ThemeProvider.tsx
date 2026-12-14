@@ -1,6 +1,6 @@
 import React from 'react';
-import {ColorSchemeName} from 'react-native';
-import {DefaultTheme, Theme} from './theme';
+import type {ColorSchemeName} from 'react-native';
+import {DefaultTheme, type Theme} from './theme';
 
 type ThemeProp = {
   appearance: ColorSchemeName;
@@ -24,7 +24,7 @@ export const useAppearance = () => {
 
 export const ThemeProvider: React.FC<
   React.PropsWithChildren<Partial<ThemeProp>>
-> = ({appearance, theme = DefaultTheme, children}) => {
+> = ({appearance = 'light', theme = DefaultTheme, children}) => {
   return <Provider value={{appearance, theme}}>{children}</Provider>;
 };
 

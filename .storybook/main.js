@@ -1,41 +1,29 @@
-const path = require('path');
-const externalLibs = [path.resolve(__dirname, '../node_modules/react-native')];
 module.exports = {
-  stories: ['../src/**/*.stories.@(tsx|mdx)'],
-  addons: ['@storybook/addon-essentials', '@storybook/addon-mdx-gfm'],
-  webpackFinal: config => {
-    config.module.rules.push({
-      test: /\.tsx?$/,
-      exclude: /node_modules/,
-      use: [{
-        loader: 'babel-loader',
-        options: {
-          presets: ['babel-preset-expo']
-        }
-      }]
-    });
-    config.module.rules.push({
-      test: /\.jsx?$/,
-      include: externalLibs,
-      use: [{
-        loader: 'babel-loader',
-        options: {
-          presets: ['babel-preset-expo']
-        }
-      }]
-    });
-    config.resolve.alias = {
-      // replace `react-native` imports with `react-native-web`
-      'react-native$': require.resolve('react-native-web')
-    };
-    config.resolve.extensions.unshift('.web.js', '.web.tsx', '.ts', '.tsx');
+  stories: ['../src/**/*.stories.tsx'],
+  addons: ['@storybook/addon-docs'],
+  viteFinal: (config) => {
+    config.resolve = config.resolve ?? {};
+    // Replace `react-native` imports with `react-native-web`. The pattern is
+    // anchored: a bare prefix alias would also rewrite `react-native-web`
+    // itself, since Vite replaces the matched prefix.
+    config.resolve.alias = [
+      ...(Array.isArray(config.resolve.alias) ? config.resolve.alias : []),
+      {find: /^react-native$/, replacement: 'react-native-web'},
+    ];
+    config.resolve.extensions = [
+      '.web.js',
+      '.web.tsx',
+      '.ts',
+      '.tsx',
+      ...(config.resolve.extensions ?? ['.mjs', '.js', '.jsx', '.json']),
+    ];
     return config;
   },
   framework: {
-    name: '@storybook/react-webpack5',
-    options: {}
+    name: '@storybook/react-vite',
+    options: {},
   },
   docs: {
-    autodocs: true
-  }
+    autodocs: true,
+  },
 };

@@ -1,6 +1,7 @@
 import * as React from 'react';
 import {View} from 'react-native';
 import {Row} from '../Utils/Row';
+
 type AvatarGroupProps = {
   space?: number;
 };
@@ -34,7 +35,11 @@ export const AvatarGroup: React.FC<
   return (
     <Row style={{paddingLeft: -space}}>
       {childElements.map((child) => {
-        return <View style={{marginLeft: space}}>{child}</View>;
+        return (
+          <View key={child.toString()} style={{marginLeft: space}}>
+            {child}
+          </View>
+        );
       })}
     </Row>
   );

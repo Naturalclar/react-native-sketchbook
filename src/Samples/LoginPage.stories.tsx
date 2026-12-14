@@ -1,10 +1,9 @@
-import React from 'react';
-import {LoginPage} from './LoginPage';
+import {action} from 'storybook/actions';
 import {
-  LightThemeDecorator,
   DarkThemeDecorator,
+  LightThemeDecorator,
 } from '../../.storybook/StoryDecorator';
-import {action} from '@storybook/addon-actions';
+import {LoginPage} from './LoginPage';
 
 const Story = () => {
   return <LoginPage onPressLogin={action('onPressLogin')} />;

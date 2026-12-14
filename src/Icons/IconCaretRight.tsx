@@ -1,4 +1,4 @@
-import * as React from 'react';
+import type * as React from 'react';
 import {StyleSheet, View} from 'react-native';
 import {useColors} from '../Themes';
 
@@ -24,7 +24,8 @@ export const IconCaretRight: React.FC<Props> = ({size = 16, color}) => {
           height: size,
           width: size,
         },
-      ]}>
+      ]}
+    >
       <View
         style={[
           styles.icon,

@@ -1,11 +1,9 @@
-import * as React from 'react';
-import {View, Text, StyleSheet} from 'react-native';
-import {useColors} from './ThemeProvider';
-
+import {StyleSheet, Text, View} from 'react-native';
 import {
-  LightThemeDecorator,
   DarkThemeDecorator,
+  LightThemeDecorator,
 } from '../../.storybook/StoryDecorator';
+import {useColors} from './ThemeProvider';
 
 const styles = StyleSheet.create({
   box: {
