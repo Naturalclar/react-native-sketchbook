@@ -1,9 +1,9 @@
 import * as React from 'react';
-import {View, StyleSheet, Pressable} from 'react-native';
-import {CheckBox} from './CheckBox';
-import {Margin} from '../Utils';
+import {Pressable, StyleSheet, View} from 'react-native';
 import {Typography} from '../Typography';
+import {Margin} from '../Utils';
 import type {CheckBoxProps} from './CheckBox';
+import {CheckBox} from './CheckBox';
 
 const styles = StyleSheet.create({
   container: {

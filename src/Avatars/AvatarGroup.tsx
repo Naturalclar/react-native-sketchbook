@@ -1,6 +1,7 @@
-import * as React from "react";
-import { View } from "react-native";
-import { Row } from "../Utils/Row";
+import * as React from 'react';
+import {View} from 'react-native';
+import {Row} from '../Utils/Row';
+
 type AvatarGroupProps = {
   space?: number;
 };
@@ -26,16 +27,16 @@ type AvatarGroupProps = {
  */
 export const AvatarGroup: React.FC<
   React.PropsWithChildren<AvatarGroupProps>
-> = ({ children, space = -8 }) => {
+> = ({children, space = -8}) => {
   const childElements = React.Children.toArray(children).filter((child) => {
     return React.isValidElement(child);
   });
 
   return (
-    <Row style={{ paddingLeft: -space }}>
+    <Row style={{paddingLeft: -space}}>
       {childElements.map((child) => {
         return (
-          <View key={child.toString()} style={{ marginLeft: space }}>
+          <View key={child.toString()} style={{marginLeft: space}}>
             {child}
           </View>
         );
